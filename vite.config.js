@@ -1,18 +1,16 @@
-import { fileURLToPath, URL } from 'node:url'
-
-import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
+import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    vueDevTools(),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
+  plugins: [vue()],
+  server: {
+    port: 5173,
+    strictPort: true, // 포트가 사용 중이면 다른 포트로 바꾸지 않고 오류 표시
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080', // 백엔드 주소
+        changeOrigin: true,
+      }
+    }
+  }
 })
